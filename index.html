@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Congratulations in advance</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eef2f7, #fdfefe);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* GLASS NOTE CARD */
+.note {
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 22px;
+  border-radius: 16px;
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.08),
+    inset 0 1px 0 rgba(255,255,255,0.6);
+  width: 100%;
+  max-height: 70vh;
+  overflow-y: auto;
+  opacity: 0;
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+/* Scrollbar (subtle) */
+.note::-webkit-scrollbar {
+  width: 5px;
+}
+.note::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.15);
+  border-radius: 10px;
+}
+
+.note h4 {
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  color: #777;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.note p {
+  font-size: 14px;
+  color: #333;
+  line-height: 1.65;
+  word-break: break-word;
+}
+
+/* TITLE */
+h1 {
+  font-weight: 500;
+  font-size: 22px;
+  margin: 14px 0 18px;
+  color: #222;
+}
+
+/* BUTTON */
+button {
+  background: linear-gradient(135deg, #111, #333);
+  color: #fff;
+  border: none;
+  padding: 14px 30px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 15px;
+  width: 100%;
+  max-width: 260px;
+  transition: transform .2s ease, box-shadow .2s ease;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+/* HUG MESSAGE */
+.hug {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #555;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+/* SCROLL HINT */
+.scroll-hint {
+  font-size: 12px;
+  color: #888;
+  margin-top: 8px;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+/* FLOATING HEARTS */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 18px;
+  animation: floatUp linear forwards;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateY(-120vh);
+    opacity: 0;
+  }
+}
+
+/* FADE IN */
+.reveal {
+  animation: fadeIn 1.2s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="note" id="note">
+    <h4>TO K/YOU:</h4>
+    <p id="typedText"></p>
+  </div>
+
+  <h1>Congratulations in advance 🤍</h1>
+
+  <button onclick="startSurprise()">Click to Show</button>
+
+  <div class="hug" id="hugText">
+    🤍 A hug — for everything you’ve overcome.
+  </div>
+
+  <div class="scroll-hint" id="scrollHint">
+    ⬇ Scroll to read everything
+  </div>
+
+</div>
+
+<audio id="music" loop playsinline>
+  <source src="https://cdn.pixabay.com/audio/2022/10/16/audio_6e3b6c3b6d.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const message = `Today isn’t just about finishing —
+it’s about everything you carried to get here.
+
+Congratulation sayo in advance sa graduation mo,
+and I just want to say this nang buong puso, 
+kahit tahimik lang ako sa gilid, kahit hindi mo halata, 
+kahit minsan parang wala lang ako, kahit madalas hindi tayo nag-uusap ng maayos, 
+kahit may tampuhan, kahit may distansya, kahit may space, 
+and kahit parang bawat kilos natin ay nagkakaroon ng issue, 
+pagnag usap tayo at nagkalapit may issue padin huhu, kaya lumalayo layo nlang ako, 
+but nandito pa rin ako, steady, solid, at hindi umaalis silently na nag susupport sayo. 
+Minsan hindi ko alam paano ko ipapakita sa iyo nang diretso na I'm proud of you, 
+pero sa bawat araw na lumilipas, sa bawat progress mo, sa bawat pagod mo, 
+sa bawat ngiti mo, sa bawat hakbang mo papunta sa graduation, 
+palagi kitang sinusuportahan kahit hindi mo makita, kahit hindi mo maramdaman, 
+at kahit ilang taon lang us nagkakilala, kahit hindi ko sabihin nang diretso. 
+Kasi minsan, ang tahimik na suporta, ‘yun ang pinakamalakas. ‘Yun ang pinakamatatag. 
+‘Yun ang pinakaseryoso. At ‘yun ang pinakatotoo.
+Sana malaman mo na hindi madaling umabot sa punto na pinagdadaanan mo ngayon. 
+Hindi biro ang magtagal sa school, magpuyat, mag-adjust, magtiis, mag-sacrifice, 
+kahit ako HAHAHA pero ako sukong suko na HAHAHA, at magpakatatag kahit ang bigat ng mga pressure na binigay ng mundo sayo. 
+Pero nandito ka still standing, still fighting, still pushing forward kahit ang dami mong sabay-sabay na iniisip, 
+kahit minsan pagod ka na, kahit minsan feeling mo mag-isa ka. Pero hindi ka nag-iisa. Hindi mo man napapansin, 
+pero every step you take, I’m silently rooting for you. Every time you feel tired, 
+I’m silently wishing na sana may gumaan. Every time you feel like quitting, 
+I’m silently hoping na sana may magpabalik ng lakas mo. Every time na may achievement ka, kahit maliit, 
+I’m silently celebrating for you.
+At oo, inaamin ko, minsan ang hirap nating dalawa. Minsan may tampo. 
+Minsan walang pansinan. Minsan may misunderstanding. 
+Minsan may issue kahit sa simpleng kilos o simpleng salita. 
+Minsan sobrang hirap e explain kung bakit ganun. Pero kahit anong tampuhan, 
+kahit anong gap, kahit anong lamig o ingay sa pagitan natin, kahit gano pa karami ang hindi nasabi, 
+I still wish you nothing but growth, healing, strength, and success. 
+Kasi graduation is not just a ceremony. It's a milestone. 
+It's a symbol of everything you overcame lahat ng hirap, pagod, luha, failures, 
+and doubts na kinain mo nang tahimik i believe you. It’s proof that despite everything, you still rise. 
+You still shine. You still move forward. And that alone makes you amazing.
+Alam mo, nakakabilib ka. Hindi lahat ng tao kaya ang ginagawa mo. 
+Hindi lahat may tapang na tumayo kahit pagod. Hindi lahat may lakas na ipagpatuloy kahit ang bigat. 
+Pero ikaw? You’re here. You’re stronger than you think. And kahit ako ang pinaka tahimik sa gidli mo, 
+ako rin ang isa sa pinaka proud sa lahat ng mararating mo. Hindi man kita ma-hug, 
+hindi man kita makausap lagi, hindi man ako yung first person na sinasabihan mo ng good news, 
+pero deep inside, sobrang proud ako sa’yo. Sobrang masaya ako para sa’yo, 
+at nagseselos ako kahit wala nmang karapatan HAHAHA, And I will always be silently cheering for you.
+
+Gusto ko rin malaman mo na kung gaano ka lumalaban para sa future mo,
+ganun din ako lumalaban para manatili ang connection ko sa’yo even if silent, 
+even if minsan one-sided, even if minsan ako lang yung naka-face sa shadows habang ikaw naka-facing the world. 
+Hindi mo kailangan suklian. Hindi mo kailangan pansinin. Hindi mo kailangan i-validate. 
+Kasi hindi ako nagbibigay dahil may want ako. Nagbibigay ako kasi gusto ko. Kasi genuine. 
+Kasi totoo. Kapag graduation mo na, sana maramdaman mo lahat ng peace na deserve mo. 
+Sana ma-feel mo yung fulfillment sa puso mo. Sana maramdaman mo yung freedom after all the pain, 
+pressure, and stress. At sana, when you look back, makita mo lahat ng natapos mo, 
+lahat ng nalampasan mo, lahat ng times na akala mo wala nang pag-asa pero lumaban ka pa rin. 
+That’s the kind of strength not everyone has. That’s the kind of strength na dapat mong ipagmalaki buong buhay mo.
+And kahit hindi mo ako kasama sa araw ng graduation mo, kahit hindi mo ma-feel presence ko physically, 
+I will still be silently happy for you, silently supporting you, 
+silently wishing you the best in everything that comes next. 
+Because you deserve every beautiful thing that's coming your way. 
+You deserve peace. You deserve success. You deserve happiness. 
+You deserve growth. You deserve all good things.
+At kung sakali man na kapag tapos mo na ang lahat, mapapagod ka, malulungkot, 
+o mawawalan ng direction don’t forget na may isang taong nag-root sa’yo nang tahimik pero totoo, 
+gusto ko sanang tulongan ka sa mga projects mo kaso iba yung tingin nila saten eh baka magiging issue nanman. 
+Hindi kailangan loud. Hindi kailangan maingay. Hindi kailangan ipakita sa mundo. 
+Minsan tahimik lang pero constant. Minsan di mo naririnig pero hindi nawawala. 
+Minsan di mo nakikita pero nasa likod mo lang palagi.
+Good luck sa graduation mo. Good luck sa future mo. Good luck sa journey mo. 
+May all the doors open for you. May all the blessings reach you. 
+May all the things you prayed for come to you in the right time. 
+And may you always remember you are stronger than your fears, braver than your doubts,
+and more capable than you give yourself credit for. kase ako hanggang dito nlang cguro HAHAHA
+Kahit hindi tayo ok lagi, kahit may tampuhan, kahit may distances—I’m still here, 
+silently supporting you, quietly cheering for you, and genuinely wishing you happiness that lasts. 
+At habang nagpapatuloy ka sa journey mo papunta sa graduation, 
+gusto ko lang malaman mo na sa bawat araw na lumilipas, 
+hindi ko maiwasang isipin kung gaano mo talaga napagtagumpayan ang mga bagay na dati kinakatakutan mo. 
+Hindi ko maiwasang ma-amaze sa tibay mo, sa patience mo, sa determination mo. And honestly,
+kahit hindi mo ako tinitignan o kinakausap madalas, proud na proud ako sa paglago mo. 
+Kasi hindi lahat ng tao kaya maging strong sa paraang kaya mo. 
+Hindi lahat ng tao kaya mag-smile kahit pagod. Hindi lahat ng tao kaya lumaban kahit feeling nila walang sumusuporta. 
+Pero ikaw? Ginawa mo. Ginagawa mo. Patuloy mong ginagawa.
+And every time I see you succeed quietly, every time I see you take another step forward, 
+kahit parang hindi mo ako need, kahit parang malayo ang mundo mo sa mundo ko, somehow, 
+nananatili akong nandito, tahimik pero tapat. Hindi dahil kailangan mo ako. 
+Hindi dahil may expectation. Pero dahil totoo yung support ko. Dahil totoo yung admiration ko sa’yo. 
+Dahil totoo yung hangarin ko para sa future mo.
+Madalas ko ring iniisip yung mga araw na dumaan mga araw na nagkulang ako, 
+mga araw na hindi tayo naging okay, mga araw na napuno ng misunderstanding yung pagitan nating dalawa. 
+Kahit simpleng salita nagiging issue. Kahit simpleng kilos nagiging mali. 
+Kahit simpleng gesture nagiging dahilan para magkaroon ng space. Pero kahit ganon, 
+kahit parang ang daming small cracks, hindi nagbago yung pag-support ko sa’yo. 
+Hindi nagbago yung pagcare ko sa’yo. Hindi nagbago yung silent presence ko sa life mo.
+At alam ko, hindi ako perfect.
+
+Hindi rin ikaw perfect. Pero sa lahat ng imperfections natin, 
+isa lang yung sigurado gusto ko marating mo yung point sa life mo na masasabi mong,
+“Kinaya ko lahat.” And when that moment comes, gusto ko na kahit hindi mo ako tignan o balikan, 
+alam mong may isang tao na nag-cheer sa’yo from the back row of your life. Hindi visible sa crowd. 
+Hindi nag-aagawan ng spotlight. Hindi nagde-demand ng pansin. Pero nandun lang. Supporting. 
+Admiring. Praying for your success.
+Sana alam mo rin na hindi lahat ng silent ay absence. Minsan yung silence, 
+yun ang pinaka-solid na presence. Yun ang form ng support na hindi humihingi ng kapalit. 
+Yun yung presence na hindi mo man ma-notice, pero nandoon. Parang hangin. Hindi mo nakikita, 
+pero buhay ka dahil sa kanya. Ganon yung support ko sa’yo. Hindi mo kailangan makita para maging totoo.
+And habang papalapit nang papalapit yung graduation mo, hindi ko maiwasang maging emotional. 
+Kasi ang dami mong pinagdaanan. Ang dami mong kinain na struggles. Ang dami mong tinago sa sarili mo. 
+Ang dami mong kinayang hindi alam ng mundo. Ang dami mong gabi na umuwi ka pagod. 
+Ang dami mong umaga na pinilit mong bumangon kahit gusto mo pang sumuko. 
+Ang dami mong araw na kumapit ka kahit wala kang energy. But you still made it.
+Hindi mo lang sinurvive nilabanan mo. Hindi mo lang tinawid pinanindigan mo.
+And for that, sobra kang deserve ng congratulations, ng appreciation, ng recognition. 
+Kahit hindi man galing sa akin personally, kahit hindi mo man marinig directly, 
+kahit hindi mo man ako pansinin, I hope kahit papaano, ma-feel mo sa words ko ngayon na sobra kang deserving of all things good.
+Alam ko rin na minsan napapagod ka maging strong. Minsan gusto mo rin na may sumalo sa’yo. 
+Minsan gusto mo rin na may magtanong if okay ka. Minsan gusto mo rin na may makarinig ng mga tahimik mong hinaing. 
+And kahit hindi ako perfect for that role, kahit hindi ako yung dapat mong sandalan, 
+gusto kong malaman mong kung puwede ko lang kunin lahat ng bigat na nasa’yo, gagawin ko. 
+Kung puwede ko lang bawasan yung pagod mo, gagawin ko. 
+Kung puwede ko lang hawakan yung struggles mo para gumaan ang sa’yo, 
+kukunin ko kahit hindi mo hingin. Ganun kita naaalala. Ganun kita naaalagaan kahit hindi mo ramdam. 
+Ganun kita sinusuportahan kahit walang salita.
+And I know na kahit may mga araw na hindi tayo nagkakaroon ng connection, 
+kahit nagiging strangers tayo minsan, kahit nagmumukhang wala ako sa radar ng life mo, 
+hindi ko pa rin kayang hindi mag-wish ng maganda para sa’yo. 
+Hindi ko kayang hindi maging proud sa achievements mo. 
+Hindi ko kayang hindi matuwa sa progress mo. Kasi hindi ko ginagawa ‘to para sa sarili ko. 
+Ginagawa ko ‘to because you truly deserve unconditional support during one of the biggest milestones ng buhay mo.
+Someday, maybe years from now, kapag binalikan mo yung journey mo, 
+sana maalala mo na may isang taong hindi naging perfect sa buhay mo, 
+pero never ka niyang tinalikuran. Never niyang pinanghinayangan yung effort na ibinibigay niya para sa’yo. 
+Never niyang tinantanan yung pag support even from afar, even in silence, even when it hurts sometimes.
+
+Sana sa araw ng graduation mo, makita mo yung mundo na ngumiti sa’yo pabalik. 
+Sana ma-feel mo yung fulfillment na hindi maibibigay ng kahit ano pang material na bagay. 
+And after that, sana makita mo rin yung mundo na naghihintay pa ng mas bigger achievements para sa’yo. 
+Mas mataas. Mas malawak. Mas malalim. Mas deserving sa lahat ng pinaghirapan mo.
+And kahit hindi mo ako makita sa crowd, kahit wala ako sa picture, 
+kahit hindi ako kasama physically, tandaan mo—somewhere, quietly, 
+may nakangiti dahil ikaw, yes ikaw, did something amazing again. 
+Again congratulation in advance and Goodluck to your next chapter. 
+
+This is my note: Always be happy no matter what heavy it is.
+
+Congratulations in advance on your graduation. 🤍`;
+
+let index = 0;
+let started = false;
+
+function typeText() {
+  const el = document.getElementById("typedText");
+  if (index < message.length) {
+    el.innerHTML += message.charAt(index).replace("\n","<br>");
+    index++;
+    el.scrollTop = el.scrollHeight;
+    setTimeout(typeText, 18);
+  }
+}
+
+function startSurprise() {
+  if (started) return;
+  started = true;
+
+  document.getElementById("note").classList.add("reveal");
+  document.getElementById("hugText").style.opacity = 1;
+  document.getElementById("scrollHint").style.opacity = 1;
+
+  typeText();
+
+  const music = document.getElementById("music");
+  music.volume = 0.6;
+  music.play().catch(()=>{});
+
+  setInterval(createHeart, 600);
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = Math.random() > 0.5 ? "🤍" : "✨";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 7000);
+}
+</script>
+
+</body>
+</html>
